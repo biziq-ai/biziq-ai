@@ -18,8 +18,8 @@ mcp = ["mcp>=1.26,<2"]
 [project.urls]
 Homepage = "https://biziq.ru/"
 Documentation = "https://biziq.ru/api"
-Repository = "https://github.com/biziq-ru/biziq-ai"
-Issues = "https://github.com/biziq-ru/biziq-ai/issues"
+Repository = "https://github.com/biziq-ai/biziq-ai"
+Issues = "https://github.com/biziq-ai/biziq-ai/issues"
 
 [project.scripts]
 biziq = "biziq.cli:main"

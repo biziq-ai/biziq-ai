@@ -9,19 +9,19 @@
 Use Python 3.11+ and [uv](https://docs.astral.sh/uv/). The public endpoints work anonymously within the [current usage limits](https://biziq.ru/v1/limits).
 
 ```bash
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq lookup 7707083893
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq search "Сбербанк" --count 3
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq risk 1027700132195
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq lookup 7707083893
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq search "Сбербанк" --count 3
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq risk 1027700132195
 ```
 
-The CLI writes JSON to standard output. Run `biziq --help` for `finances`, `enforcements`, `history`, `software` and `limits`. Install a persistent command with `uv tool install --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq-sdk`.
+The CLI writes JSON to standard output. Run `biziq --help` for `finances`, `enforcements`, `history`, `software` and `limits`. Install a persistent command with `uv tool install --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq-sdk`.
 
 ## Python SDK
 
 Install into an active virtual environment.
 
 ```bash
-uv pip install 'biziq-sdk @ git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0'
+uv pip install 'biziq-sdk @ git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0'
 ```
 
 ```python
@@ -52,14 +52,14 @@ Use [the MCP setup guide](https://biziq.ru/en/api/mcp) for ChatGPT and Cursor. T
 For hosts that launch MCP over stdio, use the optional bridge. It forwards tool discovery and calls to the same BizIQ service.
 
 ```bash
-codex mcp add biziq -- uvx --from 'biziq-sdk[mcp] @ git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0' biziq-mcp
+codex mcp add biziq -- uvx --from 'biziq-sdk[mcp] @ git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0' biziq-mcp
 ```
 
 Copy [`skills/biziq-business-data`](skills/biziq-business-data/) to your agent's skill directory. Ask the agent to find Sberbank by OGRN 1027700132195, summarize the risk signals with their dates, and cite the BizIQ company card.
 
 ## Contributing
 
-Report bugs and propose changes through [GitHub Issues](https://github.com/biziq-ru/biziq-ai/issues). Include the command, SDK version, expected result, and a reproduction stripped of credentials. Pull requests can run the same checks as CI.
+Report bugs and propose changes through [GitHub Issues](https://github.com/biziq-ai/biziq-ai/issues). Include the command, SDK version, expected result, and a reproduction stripped of credentials. Pull requests can run the same checks as CI.
 
 ```bash
 uv sync --locked --all-extras

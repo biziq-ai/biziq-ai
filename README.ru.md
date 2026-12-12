@@ -9,9 +9,9 @@
 Понадобятся Python 3.11+ и [uv](https://docs.astral.sh/uv/). Публичные запросы работают без регистрации в пределах [текущих лимитов](https://biziq.ru/v1/limits).
 
 ```bash
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq lookup 7707083893
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq search "Сбербанк" --count 3
-uvx --from git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0 biziq risk 1027700132195
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq lookup 7707083893
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq search "Сбербанк" --count 3
+uvx --from git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0 biziq risk 1027700132195
 ```
 
 CLI выводит JSON. Команда `biziq --help` показывает остальные доступные операции, включая финансы, исполнительные производства, историю и поиск ПО правообладателя.
@@ -21,7 +21,7 @@ CLI выводит JSON. Команда `biziq --help` показывает ос
 Установите SDK в активное виртуальное окружение.
 
 ```bash
-uv pip install 'biziq-sdk @ git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0'
+uv pip install 'biziq-sdk @ git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0'
 ```
 
 ```python
@@ -52,14 +52,14 @@ claude mcp add --transport http biziq https://mcp.biziq.ru/
 Для клиентов с поддержкой stdio доступен локальный адаптер. Он передаёт запросы к инструментам на действующий MCP-сервер BizIQ.
 
 ```bash
-codex mcp add biziq -- uvx --from 'biziq-sdk[mcp] @ git+https://github.com/biziq-ru/biziq-ai.git@v0.1.0' biziq-mcp
+codex mcp add biziq -- uvx --from 'biziq-sdk[mcp] @ git+https://github.com/biziq-ai/biziq-ai.git@v0.1.0' biziq-mcp
 ```
 
 Скопируйте [папку `skills/biziq-business-data`](skills/biziq-business-data/) в каталог навыков вашего агента. Пример запроса для агента — найдите Сбербанк по ОГРН 1027700132195, перечислите сигналы риска с датами и дайте ссылку на карточку BizIQ.
 
 ## Участие
 
-Сообщайте об ошибках и предлагайте улучшения через [GitHub Issues](https://github.com/biziq-ru/biziq-ai/issues). Укажите команду, версию и ожидаемый результат. Перед отправкой примера удалите ключи доступа.
+Сообщайте об ошибках и предлагайте улучшения через [GitHub Issues](https://github.com/biziq-ai/biziq-ai/issues). Укажите команду, версию и ожидаемый результат. Перед отправкой примера удалите ключи доступа.
 
 ```bash
 uv sync --locked --all-extras
