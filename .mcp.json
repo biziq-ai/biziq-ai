@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "biziq": {
+      "type": "http",
+      "url": "https://mcp.biziq.ru/"
+    }
+  }
+}

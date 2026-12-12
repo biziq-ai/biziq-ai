@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "biziq-sdk"
+version = "0.1.0"
+description = "BizIQ Python SDK and CLI for Russian company registry data"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<1"]
+license = "MIT"
+license-files = ["LICENSE"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+
+[project.urls]
+Homepage = "https://biziq.ru/"
+Documentation = "https://biziq.ru/api"
+Repository = "https://github.com/biziq-ru/biziq-ai"
+Issues = "https://github.com/biziq-ru/biziq-ai/issues"
+
+[project.scripts]
+biziq = "biziq.cli:main"
+biziq-mcp = "biziq.cli:mcp_main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/biziq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
